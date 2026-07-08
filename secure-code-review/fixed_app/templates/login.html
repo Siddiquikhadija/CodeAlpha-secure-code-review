@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Login | VulnShop Secure{% endblock %}
+
+{% block body %}
+<main class="auth-shell">
+    <section class="auth-hero" aria-label="Secure coding review summary">
+        <div class="brand-mark" aria-hidden="true">VS</div>
+        <p class="eyebrow">Secure coding review</p>
+        <h1>VulnShop Secure</h1>
+        <p class="lede">
+            A hardened Flask demo that turns the review findings into a usable,
+            safer web experience.
+        </p>
+        <div class="security-grid" aria-label="Security improvements">
+            <span>Parameterized SQL</span>
+            <span>Safe templates</span>
+            <span>Path validation</span>
+            <span>Secure cookies</span>
+        </div>
+    </section>
+
+    <section class="auth-panel" aria-label="Login form">
+        <h2>Sign in</h2>
+        <p>Use the remediated demo account to access the dashboard.</p>
+        {% if error %}
+            <div class="alert" role="alert">{{ error }}</div>
+        {% endif %}
+        <form method="post" class="form-stack">
+            <label>
+                <span>Username</span>
+                <input name="username" autocomplete="username" required autofocus>
+            </label>
+            <label>
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Login</button>
+        </form>
+        <p class="hint">Demo login: admin / ChangeMe!2026</p>
+    </section>
+</main>
+{% endblock %}

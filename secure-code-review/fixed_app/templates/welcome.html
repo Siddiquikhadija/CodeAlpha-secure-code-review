@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | VulnShop Secure{% endblock %}
+
+{% block body %}
+<header class="topbar">
+    <a class="wordmark" href="{{ url_for('welcome') }}">
+        <span class="brand-mark small" aria-hidden="true">VS</span>
+        <span>VulnShop Secure</span>
+    </a>
+    <nav aria-label="Primary navigation">
+        <a href="{{ url_for('welcome') }}">Dashboard</a>
+        <a href="{{ url_for('admin') }}">Admin</a>
+        <form method="post" action="{{ url_for('logout') }}">
+            <button class="ghost" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="dashboard">
+    <section class="intro-band">
+        <div>
+            <p class="eyebrow">Authenticated workspace</p>
+            <h1>Welcome, {{ name }}.</h1>
+            <p class="lede">
+                Explore the remediated features from the review with safer
+                inputs, protected routes, and server-side validation.
+            </p>
+        </div>
+        <div class="score-panel" aria-label="Secure coding status">
+            <span class="score">12</span>
+            <span>findings remediated</span>
+        </div>
+    </section>
+
+    {% if admin_message %}
+        <section class="notice success" role="status">{{ admin_message }}</section>
+    {% endif %}
+
+    <section class="tool-grid">
+        <article class="tool-card">
+            <div class="card-heading">
+                <h2>Product Search</h2>
+                <span>SQLi guarded</span>
+            </div>
+            <form method="get" action="{{ url_for('search') }}" class="inline-form">
+                <label>
+                    <span>Product name</span>
+                    <input name="q" value="{{ search_term or '' }}" placeholder="Widget">
+                </label>
+                <button type="submit">Search</button>
+            </form>
+            {% if results is defined %}
+                <div class="result-box">
+                    {% if results %}
+                        <ul class="product-list">
+                            {% for product in results %}
+                                <li>
+                                    <span>{{ product.name }}</span>
+                                    <strong>${{ "%.2f"|format(product.price) }}</strong>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p>No products found.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </article>
+
+        <article class="tool-card">
+            <div class="card-heading">
+                <h2>File Viewer</h2>
+                <span>Traversal blocked</span>
+            </div>
+            <form method="get" action="{{ url_for('read_file') }}" class="inline-form">
+                <label>
+                    <span>Allowed file</span>
+                    <input name="name" value="{{ file_name or 'readme.txt' }}">
+                </label>
+                <button type="submit">Open</button>
+            </form>
+            {% if file_content %}
+                <pre class="output">{{ file_content }}</pre>
+            {% endif %}
+        </article>
+
+        <article class="tool-card">
+            <div class="card-heading">
+                <h2>Network Check</h2>
+                <span>Command injection guarded</span>
+            </div>
+            <form method="get" action="{{ url_for('ping') }}" class="inline-form">
+                <label>
+                    <span>Host</span>
+                    <input name="host" value="{{ ping_host or '127.0.0.1' }}">
+                </label>
+                <button type="submit">Ping</button>
+            </form>
+            {% if ping_output %}
+                <pre class="output">{{ ping_output }}</pre>
+            {% endif %}
+        </article>
+
+        <article class="tool-card checklist">
+            <div class="card-heading">
+                <h2>Review Controls</h2>
+                <span>Hardened</span>
+            </div>
+            <ul>
+                <li>Secret key loaded from environment</li>
+                <li>Passwords hashed with Werkzeug</li>
+                <li>Jinja autoescaping enabled</li>
+                <li>Admin authorization rechecked in the database</li>
+                <li>Cookies use HttpOnly, Secure, and SameSite</li>
+            </ul>
+        </article>
+    </section>
+</main>
+{% endblock %}
